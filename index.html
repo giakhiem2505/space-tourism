@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Space Tourism</title>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="navbar__brand">
+                <img src="assets/shared/logo.svg" alt="Space Tourism logo" class="navbar__logo">
+                <span class="navbar__title">Space Tourism</span>
+            </div>
+            <div class="navbar__actions">
+                <a href="#destinations" class="button button--secondary">Planet Views</a>
+                <a href="assets/guidebook.pdf" class="button button--primary" download>Download Guidebook</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-main">
+        <section class="hero">
+            <div class="hero__left">
+                <div class="hero__intro">
+                    <span class="hero__eyebrow">Destination</span>
+                    <h1 class="hero__title">The Moon</h1>
+                    <p class="hero__description">
+                        Experience the classic lunar destination first-hand. The Moon is the perfect place to begin your journey into space tourism.
+                    </p>
+                </div>
+
+                <div class="planet-card">
+                    <img src="assets/destination/image-moon.webp" alt="Moon" class="planet-card__image">
+                </div>
+            </div>
+
+            <aside class="hero__right">
+                <div class="planet-selector" id="destinations">
+                    <button class="planet-selector__button planet-selector__button--active" type="button">Moon</button>
+                    <button class="planet-selector__button" type="button">Mars</button>
+                    <button class="planet-selector__button" type="button">Europa</button>
+                    <button class="planet-selector__button" type="button">Titan</button>
+                </div>
+            </aside>
+        </section>
+    </main>
+    <script>
+const planetData = {
+    Moon: {
+        image: 'assets/destination/image-moon.webp',
+        description: 'Experience the classic lunar destination first-hand. The Moon is the perfect place to begin your journey into space tourism.'
+    },
+    Mars: {
+        image: 'assets/destination/image-mars.webp',
+        description: 'Discover the red planet and its stunning landscapes. Mars offers breathtaking views and the opportunity to explore ancient riverbeds.'
+    },
+    Europa: {
+        image: 'assets/destination/image-europa.webp',
+        description: 'Explore the icy moon of Jupiter. Europa is a fascinating destination with a subsurface ocean and unique geological features.'
+    },
+    Titan: {
+        image: 'assets/destination/image-titan.webp',
+        description: 'Visit Saturn\'s largest moon with its thick atmosphere and liquid methane lakes. Titan offers a truly alien experience.'
+    }
+};
+
+const buttons = document.querySelectorAll('.planet-selector__button');
+const titleElement = document.querySelector('.hero__title');
+const descriptionElement = document.querySelector('.hero__description');
+const imageElement = document.querySelector('.planet-card__image');
+
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+        const planetName = button.textContent.trim();
+        const planet = planetData[planetName];
+
+        // Update active button
+        buttons.forEach(btn => btn.classList.remove('planet-selector__button--active'));
+        button.classList.add('planet-selector__button--active');
+
+        // Update content
+        titleElement.textContent = planetName;
+        descriptionElement.textContent = planet.description;
+        imageElement.src = planet.image;
+        imageElement.alt = planetName;
+    });
+});
+    </script>
+</body>
+
+</html>
